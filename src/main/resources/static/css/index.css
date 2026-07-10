@@ -1,0 +1,201 @@
+:root {
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --orange: #f97316;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif; /* Ajusta según tu tipografía */
+}
+
+/* Utils */
+.text-orange { color: var(--orange) !important; }
+.bg-orange { background-color: var(--orange) !important; }
+.bg-blue-100 { background-color: #dbeafe !important; }
+.bg-green-100 { background-color: #d1fae5 !important; }
+.bg-orange-100 { background-color: #ffedd5 !important; }
+.bg-light-blue { background-color: #f8fafc; }
+.bg-light-gray { background-color: #f9fafb; }
+.hover-opacity-100:hover { opacity: 1 !important; }
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+.btn-outline-light:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+.hero-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Overlay oscuro como en la imagen */
+    z-index: 1;
+}
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+}
+.hero-badge {
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 0.875rem;
+    padding: 0.5rem 1rem;
+    border-radius: 9999px;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+}
+
+/* Steps Section */
+.steps-section {
+    padding: 5rem 0;
+}
+.step-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: white;
+}
+.step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+.step-icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Achievements Section (Infinite Carousel) */
+.achievements-section {
+    padding: 5rem 0;
+}
+.achievement-icon {
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.carousel-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    padding: 1rem 0;
+}
+/* Fading edges for the carousel */
+.carousel-wrapper::before,
+.carousel-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    width: 150px;
+    height: 100%;
+    z-index: 2;
+}
+.carousel-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, #f8fafc 0%, rgba(248, 250, 252, 0) 100%);
+}
+.carousel-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, #f8fafc 0%, rgba(248, 250, 252, 0) 100%);
+}
+
+.carousel-track {
+    display: flex;
+    width: max-content;
+    animation: scrollLeft 20s linear infinite;
+}
+.carousel-track:hover {
+    animation-play-state: paused;
+}
+.achievement-item {
+    width: 250px; /* Fixed width per item */
+    padding: 0 15px;
+    flex-shrink: 0;
+}
+
+@keyframes scrollLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); } /* Scrolls exactly half the width (the original set) */
+}
+
+/* Security Section */
+.security-section {
+    padding: 5rem 0;
+}
+.security-card {
+    border-top-width: 4px !important;
+}
+.border-top-blue { border-top-color: var(--primary) !important; }
+.border-top-green { border-top-color: #10b981 !important; }
+.border-top-orange { border-top-color: var(--orange) !important; }
+
+/* CTA Section */
+.cta-section {
+    position: relative;
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+.cta-section::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* Overlay oscuro */
+    z-index: 1;
+}
+.cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    padding: 0 20px;
+}
+
+/* Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.fade-in.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .hero-section { height: 500px; }
+}

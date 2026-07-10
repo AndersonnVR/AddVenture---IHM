@@ -1,0 +1,23 @@
+package com.addventure.AddVenture.controller;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+
+@Controller
+public class AuthController {
+
+    @GetMapping("/login")
+    public String login() {
+        if (estaAutenticado()) {
+            return "redirect:/perfil";
+        }
+        return "login";
+    }
+    
+    private boolean estaAutenticado() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        return auth != null && auth.isAuthenticated() && !auth.getAuthorities().toString().contains("ROLE_ANONYMOUS");
+    }
+}

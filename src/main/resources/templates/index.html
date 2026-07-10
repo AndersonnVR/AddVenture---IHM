@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{fragments/layout :: layout(~{::title}, ~{::link}, 'index', ~{::main}, ~{::script})}">
+
+<head>
+    <title>AddVenture - Inicio</title>
+    <link rel="stylesheet" th:href="@{/css/index.css}">
+</head>
+
+<body>
+    
+    <main>
+    <section class="hero-section">
+        <img th:src="@{/img/img02.jpg}" alt="Personas disfrutando de un viaje en montaña"
+            class="w-100 h-100 position-absolute object-fit-cover">
+        
+        <div class="hero-content">
+            <span class="hero-badge"><i class="fas fa-star text-warning me-1"></i> ¡Nuevo! Grupos verificados</span>
+            <h1 class="display-4 fw-bold mb-4">Viajar es mejor en compañía</h1>
+            <p class="lead mb-4">Encuentra personas que comparten tu pasión por explorar el mundo.<br>Únete a grupos de viaje o crea el tuyo propio.</p>
+            <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                <a th:href="@{/buscar-grupos}" class="btn btn-primary btn-lg">Explorar Grupos</a>
+                <a href="#como-funciona" class="btn btn-outline-light btn-lg">Ver Cómo Funciona</a>
+            </div>
+            <div class="mt-4 d-flex justify-content-center gap-4">
+                <a href="#" class="text-white text-decoration-none opacity-75 hover-opacity-100 d-flex align-items-center">
+                    <i class="fab fa-instagram me-2"></i> Instagram
+                </a>
+                <a href="#" class="text-white text-decoration-none opacity-75 hover-opacity-100 d-flex align-items-center">
+                    <i class="fab fa-facebook me-2"></i> Facebook
+                </a>
+                <a href="#" class="text-white text-decoration-none opacity-75 hover-opacity-100 d-flex align-items-center">
+                    <i class="fab fa-twitter me-2"></i> Twitter
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="como-funciona" class="steps-section bg-white">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="display-6 fw-bold mb-3">¿Cómo funciona AddVenture?</h2>
+                <p class="lead text-muted mx-auto" style="max-width: 700px;">
+                    Organizar un viaje en grupo nunca fue tan fácil.<br>
+                    Sigue estos simples pasos y vive tu próxima aventura acompañado.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 fade-in" data-delay="200">
+                    <div class="step-card border rounded-4 text-center h-100 p-4 shadow-sm">
+                        <div class="step-icon bg-blue-100 text-primary mb-4 mx-auto">
+                            <i class="fas fa-search fa-2x"></i>
+                        </div>
+                        <h3 class="h6 text-primary fw-bold mb-2">PASO 1</h3>
+                        <h4 class="h5 mb-3 fw-bold">Explora Grupos</h4>
+                        <p class="text-muted small">Descubre grupos de viaje creados por otros aventureros según tu destino o intereses.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 fade-in" data-delay="400">
+                    <div class="step-card border rounded-4 text-center h-100 p-4 shadow-sm">
+                        <div class="step-icon bg-green-100 text-success mb-4 mx-auto">
+                            <i class="fas fa-edit fa-2x"></i>
+                        </div>
+                        <h3 class="h6 text-success fw-bold mb-2">PASO 2</h3>
+                        <h4 class="h5 mb-3 fw-bold">Crea tu Grupo</h4>
+                        <p class="text-muted small">¿No encuentras el grupo ideal? ¡Crea uno y encuentra compañeros de ruta afines!</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 fade-in" data-delay="600">
+                    <div class="step-card border rounded-4 text-center h-100 p-4 shadow-sm">
+                        <div class="step-icon bg-blue-100 text-primary mb-4 mx-auto">
+                            <i class="fas fa-comment fa-2x"></i>
+                        </div>
+                        <h3 class="h6 text-primary fw-bold mb-2">PASO 3</h3>
+                        <h4 class="h5 mb-3 fw-bold">Conecta</h4>
+                        <p class="text-muted small">Chatea, comparte ideas, resuelve dudas y organiza tu viaje en conjunto.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3 fade-in" data-delay="800">
+                    <div class="step-card border rounded-4 text-center h-100 p-4 shadow-sm">
+                        <div class="step-icon bg-orange-100 text-orange mb-4 mx-auto">
+                            <i class="fas fa-users fa-2x"></i>
+                        </div>
+                        <h3 class="h6 text-orange fw-bold mb-2">PASO 4</h3>
+                        <h4 class="h5 mb-3 fw-bold">¡Aventura!</h4>
+                        <p class="text-muted small">Prepara tus maletas y disfruta la experiencia con tu nuevo grupo de viajeros.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="achievements-section bg-light-blue">
+        <div class="container-fluid px-0">
+            <div class="text-center mb-5 fade-in px-3">
+                <h2 class="display-6 fw-bold mb-3">Desbloquea logros mientras viajas</h2>
+                <p class="lead text-muted mx-auto" style="max-width: 700px;">
+                    Conviértete en un viajero Pro y gana insignias por tus experiencias.
+                </p>
+            </div>
+
+            <div class="carousel-wrapper" id="achievementsCarousel">
+                <div class="carousel-track">
+                    <div class="achievement-item">
+                        <div class="achievement-icon bg-warning text-white mx-auto mb-3 shadow-sm">
+                            <i class="fas fa-flag fa-2x"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-2 text-center">Pioneer</h3>
+                        <p class="small text-muted text-center mb-0 px-3">Completa tu primer viaje grupal usando AddVenture.</p>
+                    </div>
+
+                    <div class="achievement-item">
+                        <div class="achievement-icon bg-info text-white mx-auto mb-3 shadow-sm">
+                            <i class="fas fa-compass fa-2x"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-2 text-center">Pathfinder</h3>
+                        <p class="small text-muted text-center mb-0 px-3">Crea y lidera con éxito tu propio grupo de viajeros.</p>
+                    </div>
+
+                    <div class="achievement-item">
+                        <div class="achievement-icon bg-orange text-white mx-auto mb-3 shadow-sm">
+                            <i class="fas fa-check-circle fa-2x"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-2 text-center">Verificado</h3>
+                        <p class="small text-muted text-center mb-0 px-3">Sube de nivel al completar la verificación avanzada.</p>
+                    </div>
+
+                    <div class="achievement-item">
+                        <div class="achievement-icon bg-success text-white mx-auto mb-3 shadow-sm">
+                            <i class="fas fa-map-marker-alt fa-2x"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-2 text-center">Nómada</h3>
+                        <p class="small text-muted text-center mb-0 px-3">Explora 5 o más países distintos de Latinoamérica.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-5">
+                <a href="#" class="btn btn-primary px-4 py-2">Ver todos los logros</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="security-section bg-white">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="display-6 fw-bold mb-3">Tu seguridad es nuestra prioridad</h2>
+                <p class="lead text-muted mx-auto" style="max-width: 700px;">
+                    En AddVenture creemos que una buena experiencia comienza con la confianza.<br>
+                    Por eso, cada viajero pasa por un proceso de verificación antes de integrarse.
+                </p>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4 fade-in" data-delay="200">
+                    <div class="security-card border border-top-blue rounded p-4 text-center h-100 shadow-sm bg-light-gray">
+                        <div class="mb-3 text-primary">
+                            <i class="fas fa-shield-alt fa-3x"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Email Verificado</h3>
+                        <p class="text-muted small mb-0">Todos confirman su correo. Aquí no existen los usuarios fantasma.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 fade-in" data-delay="400">
+                    <div class="security-card border border-top-green rounded p-4 text-center h-100 shadow-sm bg-light-gray">
+                        <div class="mb-3 text-success">
+                            <i class="fas fa-mobile-alt fa-3x"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Teléfono Validado</h3>
+                        <p class="text-muted small mb-0">Un número real por perfil. Más transparencia y mayor confianza.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 fade-in" data-delay="600">
+                    <div class="security-card border border-top-orange rounded p-4 text-center h-100 shadow-sm bg-light-gray">
+                        <div class="mb-3 text-orange">
+                            <i class="far fa-star fa-3x"></i>
+                        </div>
+                        <h3 class="h5 fw-bold mb-3">Reputación</h3>
+                        <p class="text-muted small mb-0">Las mejores experiencias nacen de una comunidad bien calificada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <img th:src="@{/img/aventurero.jpg}" alt="Persona mirando montañas con laptop"
+            class="w-100 h-100 position-absolute object-fit-cover">
+        
+        <div class="cta-content fade-in">
+            <h2 class="display-5 fw-bold mb-3">¿Listo para tu próxima aventura?</h2>
+            <p class="lead mb-4">
+                Miles ya están viajando en grupo gracias a AddVenture.<br>
+                Ahora te toca a ti vivir una experiencia única.
+            </p>
+            <a th:href="@{/registro}" class="btn btn-light btn-lg px-5 fw-bold text-primary">Empezar ahora</a>
+        </div>
+    </section>
+</main>
+
+    <script th:src="@{/js/index.js}"></script>
+</body>
+
+</html>
